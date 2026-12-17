@@ -52,6 +52,12 @@ public class QueueVideoRequest
     public bool? Audio { get; set; }
 
     /// <summary>
+    /// Whether to generate HDR. Defaults to false.
+    /// </summary>
+    [JsonPropertyName("hdr")]
+    public bool? Hdr { get; set; }
+
+    /// <summary>
     /// For image to video models, the reference image URL or data URL.
     /// Must start with "http://", "https://", or "data:".
     /// </summary>
@@ -64,6 +70,12 @@ public class QueueVideoRequest
     /// </summary>
     [JsonPropertyName("end_image_url")]
     public string? EndImageUrl { get; set; }
+
+    /// <summary>
+    /// How strongly the input image guides an image-to-video generation, from 0 to 1.
+    /// </summary>
+    [JsonPropertyName("image_strength")]
+    public double? ImageStrength { get; set; }
 
     /// <summary>
     /// For models that support audio input, background music.
@@ -93,10 +105,22 @@ public class QueueVideoRequest
     public List<string>? ReferenceImageUrls { get; set; }
 
     /// <summary>
+    /// Structured reference images with optional type, prompt name, and voice.
+    /// </summary>
+    [JsonPropertyName("image_references")]
+    public List<ImageReference>? ImageReferences { get; set; }
+
+    /// <summary>
     /// For models with reference video support, up to 3 reference video URLs.
     /// </summary>
     [JsonPropertyName("reference_video_urls")]
     public List<string>? ReferenceVideoUrls { get; set; }
+
+    /// <summary>
+    /// Structured reference videos with optional prompt names and voices.
+    /// </summary>
+    [JsonPropertyName("video_references")]
+    public List<VideoReference>? VideoReferences { get; set; }
 
     /// <summary>
     /// For models with reference audio support, up to 3 reference audio URLs.
@@ -117,6 +141,18 @@ public class QueueVideoRequest
     /// </summary>
     [JsonPropertyName("camera_trajectory")]
     public List<CameraTrajectoryPoint>? CameraTrajectory { get; set; }
+
+    /// <summary>
+    /// Whether to generate a 480p draft on supported models.
+    /// </summary>
+    [JsonPropertyName("draft")]
+    public bool? Draft { get; set; }
+
+    /// <summary>
+    /// The queue ID of a draft to upgrade to HD.
+    /// </summary>
+    [JsonPropertyName("draft_task_id")]
+    public string? DraftTaskId { get; set; }
 }
 
 /// <summary>
@@ -150,6 +186,60 @@ public class CameraTrajectoryPoint
 }
 
 /// <summary>
+/// A structured reference image for reference-to-video generation.
+/// </summary>
+public class ImageReference
+{
+    /// <summary>
+    /// The reference image URL or data URL.
+    /// </summary>
+    [JsonPropertyName("image_url")]
+    public string ImageUrl { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Whether the image shows a subject or a background.
+    /// </summary>
+    [JsonPropertyName("type")]
+    public string? Type { get; set; }
+
+    /// <summary>
+    /// The name used to refer to this image in the prompt.
+    /// </summary>
+    [JsonPropertyName("ref_name")]
+    public string? RefName { get; set; }
+
+    /// <summary>
+    /// The voice associated with the image's subject, as a URL or data URL.
+    /// </summary>
+    [JsonPropertyName("audio_url")]
+    public string? AudioUrl { get; set; }
+}
+
+/// <summary>
+/// A structured reference video for reference-to-video generation.
+/// </summary>
+public class VideoReference
+{
+    /// <summary>
+    /// The reference video URL or data URL.
+    /// </summary>
+    [JsonPropertyName("video_url")]
+    public string VideoUrl { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The name used to refer to this video in the prompt.
+    /// </summary>
+    [JsonPropertyName("ref_name")]
+    public string? RefName { get; set; }
+
+    /// <summary>
+    /// The voice associated with the video's subject, as a URL or data URL.
+    /// </summary>
+    [JsonPropertyName("audio_url")]
+    public string? AudioUrl { get; set; }
+}
+
+/// <summary>
 /// Response from queuing a video generation job.
 /// </summary>
 public class QueueVideoResponse : BaseResponse
@@ -177,6 +267,30 @@ public class QueueVideoResponse : BaseResponse
     /// </summary>
     [JsonPropertyName("estimated_wait_seconds")]
     public int? EstimatedWaitSeconds { get; set; }
+
+    /// <summary>
+    /// Whether this request is a draft.
+    /// </summary>
+    [JsonPropertyName("is_draft")]
+    public bool? IsDraft { get; set; }
+
+    /// <summary>
+    /// The draft task ID to use when requesting an HD upgrade.
+    /// </summary>
+    [JsonPropertyName("draft_task_id")]
+    public string? DraftTaskId { get; set; }
+
+    /// <summary>
+    /// The ISO timestamp after which the draft cannot be upgraded.
+    /// </summary>
+    [JsonPropertyName("draft_expires_at")]
+    public string? DraftExpiresAt { get; set; }
+
+    /// <summary>
+    /// Whether the draft can currently be upgraded to HD.
+    /// </summary>
+    [JsonPropertyName("can_upgrade_to_hd")]
+    public bool? CanUpgradeToHd { get; set; }
 }
 
 /// <summary>
@@ -185,10 +299,10 @@ public class QueueVideoResponse : BaseResponse
 public class RetrieveVideoRequest
 {
     /// <summary>
-    /// The ID of the model used for video generation.
+    /// The optional, deprecated model ID used for video generation.
     /// </summary>
     [JsonPropertyName("model")]
-    public string Model { get; set; } = string.Empty;
+    public string? Model { get; set; }
 
     /// <summary>
     /// The ID of the video generation request.
@@ -255,6 +369,30 @@ public class RetrieveVideoResponse : BaseResponse
     /// </summary>
     [JsonPropertyName("error_message")]
     public string? ErrorMessage { get; set; }
+
+    /// <summary>
+    /// Whether this request is a draft.
+    /// </summary>
+    [JsonPropertyName("is_draft")]
+    public bool? IsDraft { get; set; }
+
+    /// <summary>
+    /// The draft task ID to use when requesting an HD upgrade.
+    /// </summary>
+    [JsonPropertyName("draft_task_id")]
+    public string? DraftTaskId { get; set; }
+
+    /// <summary>
+    /// The ISO timestamp after which the draft cannot be upgraded.
+    /// </summary>
+    [JsonPropertyName("draft_expires_at")]
+    public string? DraftExpiresAt { get; set; }
+
+    /// <summary>
+    /// Whether the draft can currently be upgraded to HD.
+    /// </summary>
+    [JsonPropertyName("can_upgrade_to_hd")]
+    public bool? CanUpgradeToHd { get; set; }
 }
 
 /// <summary>
@@ -263,10 +401,10 @@ public class RetrieveVideoResponse : BaseResponse
 public class CompleteVideoRequest
 {
     /// <summary>
-    /// The ID of the model used for video generation.
+    /// The optional, deprecated model ID used for video generation.
     /// </summary>
     [JsonPropertyName("model")]
-    public string Model { get; set; } = string.Empty;
+    public string? Model { get; set; }
 
     /// <summary>
     /// The ID of the video generation request.
@@ -336,16 +474,46 @@ public class QuoteVideoRequest
     public bool? Audio { get; set; }
 
     /// <summary>
+    /// Whether to quote HDR generation. Defaults to false.
+    /// </summary>
+    [JsonPropertyName("hdr")]
+    public bool? Hdr { get; set; }
+
+    /// <summary>
     /// For video-to-video or upscale models, the source video URL or data URL.
     /// </summary>
     [JsonPropertyName("video_url")]
     public string? VideoUrl { get; set; }
 
     /// <summary>
+    /// For image-to-video models, the reference image URL or data URL.
+    /// </summary>
+    [JsonPropertyName("image_url")]
+    public string? ImageUrl { get; set; }
+
+    /// <summary>
+    /// The source clip duration in seconds used for quote pricing.
+    /// </summary>
+    [JsonPropertyName("input_duration")]
+    public double? InputDuration { get; set; }
+
+    /// <summary>
     /// For reference-based models, the total duration of reference videos in seconds.
     /// </summary>
     [JsonPropertyName("reference_video_total_duration")]
     public double? ReferenceVideoTotalDuration { get; set; }
+
+    /// <summary>
+    /// Whether to quote a 480p draft on supported models.
+    /// </summary>
+    [JsonPropertyName("draft")]
+    public bool? Draft { get; set; }
+
+    /// <summary>
+    /// The queue ID of a draft to quote for an HD upgrade.
+    /// </summary>
+    [JsonPropertyName("draft_task_id")]
+    public string? DraftTaskId { get; set; }
 }
 
 /// <summary>

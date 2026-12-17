@@ -113,6 +113,16 @@ public static class ModelEnumExtensions
     }
 
     /// <summary>
+    /// Gets the string representation of a decision model enum value.
+    /// </summary>
+    /// <param name="model">The decision model enum value.</param>
+    /// <returns>The string representation.</returns>
+    public static string ToModelString(this DecisionModel model)
+    {
+        return GetEnumDescription(model);
+    }
+
+    /// <summary>
     /// Gets the string representation of an image style enum value.
     /// </summary>
     /// <param name="style">The image style enum value.</param>
@@ -222,6 +232,17 @@ public static class ModelEnumExtensions
     }
 
     /// <summary>
+    /// Parses a string to a DecisionModel enum value.
+    /// </summary>
+    /// <param name="modelString">The model string.</param>
+    /// <returns>The DecisionModel enum value.</returns>
+    /// <exception cref="VeniceAIException">Thrown when the model string is not valid.</exception>
+    public static DecisionModel ParseDecisionModel(string modelString)
+    {
+        return ParseEnum<DecisionModel>(modelString, "decision model");
+    }
+
+    /// <summary>
     /// Parses a string to an ImageStyle enum value.
     /// </summary>
     /// <param name="styleString">The style string.</param>
@@ -327,6 +348,17 @@ public static class ModelEnumExtensions
     /// <param name="model">The parsed AsrModel enum value.</param>
     /// <returns>True if parsing was successful, false otherwise.</returns>
     public static bool TryParseAsrModel(string modelString, out AsrModel model)
+    {
+        return TryParseEnum(modelString, out model);
+    }
+
+    /// <summary>
+    /// Tries to parse a string to a DecisionModel enum value.
+    /// </summary>
+    /// <param name="modelString">The model string.</param>
+    /// <param name="model">The parsed DecisionModel enum value.</param>
+    /// <returns>True if parsing was successful, false otherwise.</returns>
+    public static bool TryParseDecisionModel(string modelString, out DecisionModel model)
     {
         return TryParseEnum(modelString, out model);
     }

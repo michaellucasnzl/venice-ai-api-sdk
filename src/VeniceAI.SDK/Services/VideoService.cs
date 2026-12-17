@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
+using VeniceAI.SDK.Models.Video;
 using VeniceAI.SDK.Services.Base;
 using VeniceAI.SDK.Services.Interfaces;
-using VeniceAI.SDK.Models.Video;
 
 namespace VeniceAI.SDK.Services;
 
@@ -74,7 +74,7 @@ public class VideoService : BaseHttpService, IVideoService
         if (string.IsNullOrEmpty(request.QueueId))
             throw new ArgumentException("QueueId is required", nameof(request));
 
-        if (string.IsNullOrEmpty(request.Model))
+        if (request.Model is not null && string.IsNullOrEmpty(request.Model))
             throw new ArgumentException("Model is required", nameof(request));
 
         try
@@ -135,7 +135,7 @@ public class VideoService : BaseHttpService, IVideoService
         if (string.IsNullOrEmpty(request.QueueId))
             throw new ArgumentException("QueueId is required", nameof(request));
 
-        if (string.IsNullOrEmpty(request.Model))
+        if (request.Model is not null && string.IsNullOrEmpty(request.Model))
             throw new ArgumentException("Model is required", nameof(request));
 
         try

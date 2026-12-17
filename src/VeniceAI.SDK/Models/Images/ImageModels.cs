@@ -139,6 +139,12 @@ public class GenerateImageRequest
     public string? Quality { get; set; }
 
     /// <summary>
+    /// Whether to return an alpha-channel image. Supported models require PNG or WebP output.
+    /// </summary>
+    [JsonPropertyName("transparent_background")]
+    public bool? TransparentBackground { get; set; }
+
+    /// <summary>
     /// Skip the model's prompt-optimization thinking step for faster generation.
     /// Only supported by models with supportsOptimizePromptThinking; ignored by others.
     /// </summary>
@@ -353,6 +359,12 @@ public class MultiEditImageRequest
     public string? OutputFormat { get; set; }
 
     /// <summary>
+    /// Whether to return an alpha-channel image. Supported models require PNG or WebP output.
+    /// </summary>
+    [JsonPropertyName("transparent_background")]
+    public bool? TransparentBackground { get; set; }
+
+    /// <summary>
     /// Whether to apply safe mode filtering to the output image.
     /// </summary>
     [JsonPropertyName("safe_mode")]
@@ -452,6 +464,12 @@ public class EditImageRequest
     /// </summary>
     [JsonPropertyName("output_format")]
     public string? OutputFormat { get; set; }
+
+    /// <summary>
+    /// Whether to return an alpha-channel image. Supported models require PNG or WebP output.
+    /// </summary>
+    [JsonPropertyName("transparent_background")]
+    public bool? TransparentBackground { get; set; }
 
     /// <summary>
     /// Whether to apply safe mode filtering to the output image.

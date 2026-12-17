@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using VeniceAI.SDK.Models.Common;
 
@@ -27,6 +28,141 @@ public class DecisionRequest
     /// </summary>
     [JsonPropertyName("questions")]
     public Dictionary<string, DecisionQuestion> Questions { get; set; } = new();
+
+    /// <summary>
+    /// Optional images for the model to inspect. When provided, the array must contain 1-4 entries,
+    /// each either a PNG or JPEG data URI or an object containing a content type and raw base64 bytes.
+    /// Remote URLs are not fetched.
+    /// </summary>
+    [JsonPropertyName("images")]
+    public List<DecisionImage>? Images { get; set; }
+
+    /// <summary>
+    /// Optional Jev image assets keyed by the reference string used in state, instructions, or criteria.
+    /// Rejected for every other decision model. Multipart part names are not accepted.
+    /// </summary>
+    [JsonPropertyName("assets")]
+    public Dictionary<string, DecisionAsset>? Assets { get; set; }
+}
+
+/// <summary>
+/// An image supplied to a decision request, represented as either a data URI or structured image bytes.
+/// </summary>
+[JsonConverter(typeof(DecisionImageJsonConverter))]
+public class DecisionImage
+{
+    /// <summary>
+    /// A data URI for PNG or JPEG image bytes. It must be non-empty, at most 13,631,488 characters,
+    /// and match <c>data:image/png</c>, <c>data:image/jpeg</c>, or <c>data:image/jpg</c> with base64 data.
+    /// Set this for the string form; otherwise use <see cref="ContentType"/> and <see cref="Base64"/>.
+    /// </summary>
+    [JsonIgnore]
+    public string? DataUri { get; set; }
+
+    /// <summary>
+    /// Required MIME type for the structured form: <c>image/png</c>, <c>image/jpeg</c>, or <c>image/jpg</c>.
+    /// </summary>
+    [JsonPropertyName("content_type")]
+    public string ContentType { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Required raw base64 PNG or JPEG bytes for the structured form, without a data URI prefix.
+    /// Must be non-empty and at most 13,631,488 characters.
+    /// </summary>
+    [JsonPropertyName("base64")]
+    public string Base64 { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Creates a decision image from a data URI value.
+    /// </summary>
+    /// <param name="dataUri">The PNG or JPEG data URI.</param>
+    public static implicit operator DecisionImage(string dataUri) => new()
+    {
+        DataUri = dataUri
+    };
+}
+
+/// <summary>
+/// Serializes a <see cref="DecisionImage"/> in its data URI string or structured object wire form.
+/// </summary>
+public class DecisionImageJsonConverter : JsonConverter<DecisionImage>
+{
+    /// <inheritdoc/>
+    public override DecisionImage Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options)
+    {
+        if (reader.TokenType == JsonTokenType.String)
+            return new DecisionImage { DataUri = reader.GetString()! };
+
+        if (reader.TokenType != JsonTokenType.StartObject)
+            throw new JsonException("A decision image must be a data URI string or an object.");
+
+        using var document = JsonDocument.ParseValue(ref reader);
+        var root = document.RootElement;
+        return new DecisionImage
+        {
+            ContentType = ReadRequiredString(root, "content_type"),
+            Base64 = ReadRequiredString(root, "base64")
+        };
+    }
+
+    private static string ReadRequiredString(JsonElement root, string propertyName)
+    {
+        if (root.TryGetProperty(propertyName, out var property) &&
+            property.ValueKind == JsonValueKind.String &&
+            property.GetString() is { } value)
+        {
+            return value;
+        }
+
+        throw new JsonException(
+            $"A structured decision image requires a non-null string '{propertyName}' property.");
+    }
+
+    /// <inheritdoc/>
+    public override void Write(
+        Utf8JsonWriter writer,
+        DecisionImage value,
+        JsonSerializerOptions options)
+    {
+        if (value.DataUri is not null)
+        {
+            writer.WriteStringValue(value.DataUri);
+            return;
+        }
+
+        writer.WriteStartObject();
+        writer.WriteString("content_type", value.ContentType);
+        writer.WriteString("base64", value.Base64);
+        writer.WriteEndObject();
+    }
+}
+
+/// <summary>
+/// An image asset referenced by a decision request's state, instructions, or criteria.
+/// </summary>
+public class DecisionAsset
+{
+    /// <summary>
+    /// Required non-empty base64 image bytes without a data URI prefix.
+    /// </summary>
+    [JsonPropertyName("data_base64")]
+    public string DataBase64 { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Required lowercase image format: <c>png</c>, <c>jpg</c>, or <c>jpeg</c>.
+    /// <c>jpeg</c> is another name for <c>jpg</c>.
+    /// </summary>
+    [JsonPropertyName("format")]
+    public string Format { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Optional asset kind. When set, it must be <c>image</c>.
+    /// </summary>
+    [JsonPropertyName("type")]
+    public string? Type { get; set; }
 }
 
 /// <summary>

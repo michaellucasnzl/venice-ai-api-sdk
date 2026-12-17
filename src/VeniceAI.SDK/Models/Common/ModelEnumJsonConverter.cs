@@ -246,3 +246,30 @@ public class AsrModelJsonConverter : JsonConverter<AsrModel>
         writer.WriteStringValue(value.ToModelString());
     }
 }
+
+/// <summary>
+/// JSON converter for DecisionModel enum.
+/// </summary>
+public class DecisionModelJsonConverter : JsonConverter<DecisionModel>
+{
+    public override DecisionModel Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        if (reader.TokenType != JsonTokenType.String)
+        {
+            throw new JsonException($"Expected string value for {nameof(DecisionModel)}.");
+        }
+
+        var value = reader.GetString();
+        if (string.IsNullOrEmpty(value))
+        {
+            throw new JsonException($"{nameof(DecisionModel)} cannot be null or empty.");
+        }
+
+        return ModelEnumExtensions.ParseDecisionModel(value);
+    }
+
+    public override void Write(Utf8JsonWriter writer, DecisionModel value, JsonSerializerOptions options)
+    {
+        writer.WriteStringValue(value.ToModelString());
+    }
+}
