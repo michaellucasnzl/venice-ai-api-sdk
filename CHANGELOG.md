@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-16
+
+### Added
+- Refreshed the typed model catalog from the 2026-12-16 public live-model snapshot: 142 new IDs (42 text, 17 image, 56 video, 20 inpaint, 5 music/audio, and 2 decision). Examples include `TextModel.Gemini4Carbon`, `ImageModel.NanoBanana3`, `VideoModel.MinimaxH3ChiliReferenceToVideo`, `MusicModel.ElevenlabsMusicV2`, `DecisionModel.JevLatest`, and `DecisionModel.ClefApi`.
+- Added `DecisionModel`, `DecisionModelJsonConverter`, parse/format helpers, and `ModelType.Decision` for `client.Models.GetModelsAsync(ModelType.Decision)` filtering. `DecisionRequest.Model` remains a string; use `DecisionModel.JevLatest.ToModelString()` when preferred.
+- Added billing balance (`GetBillingBalanceAsync`), cursor-paginated JSON usage history (`GetBillingUsageHistoryAsync`), and beta usage analytics (`GetBillingUsageAnalyticsAsync`) with typed request/response models.
+- Added `TransparentBackground` to native `GenerateImageRequest`, `EditImageRequest`, and `MultiEditImageRequest` payloads; `QueueAudioRequest.ReferenceAudioUrls` for base64 audio data URLs (HTTP(S) references are not supported); and optional `DecisionRequest.Images`/`Assets`.
+- Added video `Hdr`, `ImageStrength`, `ImageReferences`, `VideoReferences`, `Draft`, and `DraftTaskId`, with draft metadata on queue/retrieve responses. Quote requests add `ImageUrl`, `InputDuration`, `Draft`, and `DraftTaskId`. `RetrieveVideoRequest` and `CompleteVideoRequest` now work with only `QueueId` while existing model-taking overloads remain available.
+- Added `VeniceParameters.WebSearchProvider` with `brave` and `exa` support on chat completion and streaming requests.
+
+### Changed
+- Refreshed `openapi/latest-venice-ai-api.yaml` (`20261216.001322`) and `openapi/models-all.json` (463 models across 10 catalog types). `models-text.json`, `models-image.json`, and `models-video.json` are derived filters of that single response, preserving its envelope; they are not independent captures.
+- Marked 37 previously existing, unavailable model members obsolete in place. No existing members were removed, and their numeric enum values are unchanged. OpenAPI-only IDs that were absent from the live catalog were not added as new typed values.
+- Billing history uses typed JSON responses. A continuation request must pass the returned `NextCursor` without first-page filters; CSV history is not exposed by this release.
+
+### Deprecated
+- `GetBillingUsageAsync` and its `GET /billing/usage` behavior remain callable for compatibility, but are obsolete because that endpoint is sunset. Migrate to `GetBillingUsageHistoryAsync`.
+
+### Scope
+- This is a targeted SDK and snapshot refresh, not a claim of complete OpenAPI parity. Unrelated routes and pre-existing deferred gaps are unchanged.
+
 ## [2.5.0] - 2026-09-25
 
 ### Added

@@ -29,7 +29,7 @@ This SDK is community-maintained and **not yet officially affiliated with Venice
 - **Embeddings** — Generate text embeddings for semantic search
 - **Web Search & Scraping** — Privacy-preserving web search, page scraping, and document text parsing
 - **Model Management** — List, filter, and inspect available models
-- **Billing** — Track API usage and costs
+- **Billing** — Current balance, typed JSON usage history, and beta analytics
 - **Characters** — Access Venice AI character definitions
 - **Venice Parameters** — Web search, citations, scraping, thinking control
 - **Dependency Injection** — Built-in DI with complete HttpClient isolation
@@ -78,6 +78,7 @@ using Microsoft.Extensions.Hosting;
 using VeniceAI.SDK;
 using VeniceAI.SDK.Extensions;
 using VeniceAI.SDK.Models.Chat;
+using VeniceAI.SDK.Models.Common;
 
 var host = Host.CreateDefaultBuilder(args)
     .ConfigureServices((context, services) =>
@@ -90,7 +91,7 @@ var client = host.Services.GetRequiredService<IVeniceAIClient>();
 
 var request = new ChatCompletionRequest
 {
-    Model = "llama-3.3-70b",
+    Model = TextModel.Llama33_70B,
     Messages = new List<ChatMessage>
     {
         new UserMessage("Hello! How are you?")
@@ -115,7 +116,7 @@ services.AddVeniceAI("your-api-key");
 ```csharp
 var request = new ChatCompletionRequest
 {
-    Model = "llama-3.3-70b",
+    Model = TextModel.Llama33_70B,
     Messages = new List<ChatMessage>
     {
         new SystemMessage("You are a helpful assistant."),
@@ -146,7 +147,7 @@ await foreach (var chunk in client.Chat.CreateChatCompletionStreamAsync(request)
 ```csharp
 var request = new ChatCompletionRequest
 {
-    Model = "mistral-31-24b",
+    Model = TextModel.MistralSmall3_2_24B,
     Messages = new List<ChatMessage>
     {
         new UserMessage(new List<MessageContent>
@@ -170,24 +171,29 @@ var response = await client.Chat.CreateChatCompletionAsync(request);
 ```csharp
 var request = new GenerateImageRequest
 {
-    Model = "hidream",
-    Prompt = "A beautiful sunset over mountains",
+    Model = ImageModel.SeedreamV5_5,
+    Prompt = "A product icon on a clear background",
     Width = 1024,
     Height = 1024,
-    Format = "png"
+    Format = "png",
+    TransparentBackground = true
 };
 
 var response = await client.Images.GenerateImageAsync(request);
-var imageBytes = Convert.FromBase64String(response.Data[0].B64Json);
+var imageBytes = Convert.FromBase64String(response.Images[0]);
 await File.WriteAllBytesAsync("output.png", imageBytes);
 ```
+
+`TransparentBackground` is also available on the native `EditImageRequest` and
+`MultiEditImageRequest` types. It is omitted when unset; supported models require
+PNG or WebP output.
 
 ### Text-to-Speech
 
 ```csharp
 var request = new CreateSpeechRequest
 {
-    Model = "tts-kokoro",
+    Model = TextToSpeechModel.TtsKokoro,
     Input = "Hello, this is Venice AI speaking!",
     Voice = VoiceOptions.Female.Sky,
     ResponseFormat = AudioFormat.Mp3
@@ -200,11 +206,15 @@ await File.WriteAllBytesAsync("output.mp3", response.AudioContent);
 ### Audio Generation (Queue-based)
 
 ```csharp
+var referenceBytes = await File.ReadAllBytesAsync("reference.wav");
+var referenceAudioDataUri = $"data:audio/wav;base64,{Convert.ToBase64String(referenceBytes)}";
+var audioModel = MusicModel.SeedAudio10;
 var queueRequest = new QueueAudioRequest
 {
-    Model = MusicModel.ElevenlabsMusic,
-    Prompt = "A warm ambient track for a product launch",
-    DurationSeconds = 60
+    Model = audioModel,
+    Prompt = "Create a warm ambient track for a product launch inspired by @Audio1",
+    DurationSeconds = 60,
+    ReferenceAudioUrls = [referenceAudioDataUri]
 };
 
 var queued = await client.Audio.QueueAudioAsync(queueRequest);
@@ -212,7 +222,7 @@ var queued = await client.Audio.QueueAudioAsync(queueRequest);
 // Poll for the result
 var result = await client.Audio.RetrieveAudioAsync(new RetrieveAudioRequest
 {
-    Model = "elevenlabs-music",
+    Model = audioModel.ToModelString(),
     QueueId = queued.QueueId
 });
 
@@ -221,6 +231,12 @@ if (result.Status == "completed" && result.AudioUrl != null)
     Console.WriteLine($"Audio ready: {result.AudioUrl}");
 }
 ```
+
+Despite its `ReferenceAudioUrls` property name, audio queue references are base64
+data URLs. HTTP(S) reference URLs are not supported, and each model has its own
+reference-count limit. Reference clips are addressed in prompt order as `@Audio1`,
+`@Audio2`, and so on. They cannot be combined with a preset `QueueAudioRequest.Voice`;
+omit `Voice` when supplying reference clips, or set it to `"Describe in prompt"`.
 
 ### Audio Transcription
 
@@ -277,43 +293,84 @@ await client.VoiceChanger.CompleteVoiceChangerAsync(new CompleteVoiceChangerRequ
 ### Decisions (Beta)
 
 ```csharp
+var previewBytes = await File.ReadAllBytesAsync("preview.png");
+var previewBase64 = Convert.ToBase64String(previewBytes);
 var decision = await client.Decisions.CreateDecisionAsync(new DecisionRequest
 {
-    Model = "jev-latest",
-    State = "Help! My payouts have been failing for 3 days.",
+    Model = DecisionModel.JevLatest.ToModelString(),
+    State = "Review the attached preview and route the fictitious request.",
     Questions = new Dictionary<string, DecisionQuestion>
     {
-        ["is_urgent"] = DecisionQuestion.Noul("Does this message convey urgency?"),
+        ["is_urgent"] = DecisionQuestion.Noul("Does this request convey urgency?"),
         ["team"] = DecisionQuestion.Choice(
             "Which team should handle this?",
             new() { ["billing"] = "Payments, invoicing, refunds", ["technical"] = "Bugs, outages" }),
         ["frustration"] = DecisionQuestion.Score(
             "How frustrated is the customer?",
             new() { "Calm", "Frustrated", "Very angry" })
+    },
+    Images =
+    [
+        new DecisionImage { DataUri = $"data:image/png;base64,{previewBase64}" }
+    ],
+    Assets = new Dictionary<string, DecisionAsset>
+    {
+        ["preview"] = new DecisionAsset
+        {
+            DataBase64 = previewBase64,
+            Format = "png",
+            Type = "image"
+        }
     }
 });
 
 Console.WriteLine(decision.Answers["is_urgent"].Noul);
 ```
 
+`Images` accepts 1-4 PNG/JPEG data URIs or structured base64 values; remote URLs
+are not fetched. `Assets` is keyed Jev image data referenced by the request and
+is rejected by other decision models. `DecisionRequest.Model` remains a string
+for compatibility, so use `ToModelString()` with `DecisionModel` when desired.
+
 ### Video Generation (Queue-based)
 
 ```csharp
-var queueRequest = new QueueVideoRequest
+var queued = await client.Video.QueueVideoAsync(new QueueVideoRequest
 {
     Model = VideoModel.Wan30TextToVideo,
     Prompt = "A cat walking on the beach at sunset",
     Duration = "5s"
-};
+});
 
-var queued = await client.Video.QueueVideoAsync(queueRequest);
-
+// A retrieve immediately after queueing can return Status == "PROCESSING".
 var result = await client.Video.RetrieveVideoAsync(new RetrieveVideoRequest
 {
-    Model = "wan-3-0-text-to-video",
     QueueId = queued.QueueId
 });
 ```
+
+Repeat the retrieve while `result.Status` is `PROCESSING`. Once completed media is
+available, use your application's media download path and successfully save the
+MP4 before cleanup. This example does not introduce a binary-retrieval SDK API.
+
+```csharp
+// Separate cleanup step: run only after the completed video was saved successfully.
+await client.Video.CompleteVideoAsync(new CompleteVideoRequest
+{
+    QueueId = queued.QueueId
+});
+```
+
+Calling `CompleteVideoAsync` while the job is still `PROCESSING` returns HTTP 409.
+
+On supported models, `QueueVideoRequest.Draft = true` requests a draft.
+`QueueVideoResponse` and `RetrieveVideoResponse` expose `IsDraft`,
+`DraftTaskId`, `DraftExpiresAt`, and `CanUpgradeToHd`; pass `DraftTaskId` to a
+follow-up queue or quote request for an HD upgrade. Retrieve and complete accept
+queue-ID-only request objects; the existing `(model, queueId)` overloads remain.
+Queue requests also expose `Hdr`, `ImageStrength`, `ImageReferences`, and
+`VideoReferences`; quote requests expose `ImageUrl`, `InputDuration`,
+`ReferenceVideoTotalDuration`, `Draft`, and `DraftTaskId`.
 
 ### Video Transcription (Deprecated)
 
@@ -405,7 +462,7 @@ foreach (var item in response.Output.Where(o => o.Type == "message"))
 ```csharp
 var request = new CreateEmbeddingRequest
 {
-    Model = "text-embedding-bge-m3",
+    Model = EmbeddingModel.TextEmbeddingBGEM3,
     Input = "The quick brown fox jumps over the lazy dog",
     EncodingFormat = "float"
 };
@@ -419,7 +476,7 @@ Console.WriteLine($"Dimensions: {response.Data[0].Embedding.Count}");
 ```csharp
 var request = new ChatCompletionRequest
 {
-    Model = "llama-3.3-70b",
+    Model = TextModel.Llama33_70B,
     Messages = new List<ChatMessage>
     {
         new UserMessage("What's the weather like in New York?")
@@ -459,7 +516,7 @@ var response = await client.Chat.CreateChatCompletionAsync(request);
 ```csharp
 var request = new ChatCompletionRequest
 {
-    Model = "llama-3.3-70b",
+    Model = TextModel.Llama33_70B,
     Messages = new List<ChatMessage>
     {
         new UserMessage("What are the latest developments in AI?")
@@ -467,6 +524,7 @@ var request = new ChatCompletionRequest
     VeniceParameters = new VeniceParameters
     {
         EnableWebSearch = "on",
+        WebSearchProvider = "exa",
         EnableWebCitations = true,
         IncludeVeniceSystemPrompt = true
     }
@@ -483,6 +541,9 @@ if (response.VeniceParameters?.WebSearchCitations?.Any() == true)
 }
 ```
 
+Set `WebSearchProvider` to `"brave"` or `"exa"`; leave it unset to let Venice
+select a provider. The same option is forwarded for streaming chat requests.
+
 ### Model Information
 
 ```csharp
@@ -492,6 +553,7 @@ var models = await client.Models.GetModelsAsync();
 // Filter by type
 var textModels = await client.Models.GetModelsAsync(ModelType.Text);
 var imageModels = await client.Models.GetModelsAsync(ModelType.Image);
+var decisionModels = await client.Models.GetModelsAsync(ModelType.Decision);
 
 // Get a specific model
 var model = await client.Models.GetModelAsync("llama-3.3-70b");
@@ -500,20 +562,46 @@ Console.WriteLine($"Context: {model.ModelSpec.AvailableContextTokens}");
 
 ### Billing
 
-```csharp
-var request = new BillingUsageRequest
-{
-    StartDate = DateTime.UtcNow.AddDays(-30),
-    EndDate = DateTime.UtcNow,
-    Currency = Currency.USD
-};
+`GET /billing/usage` is sunset. `GetBillingUsageAsync` remains available for
+compatibility but is obsolete and still calls that original route; migrate to
+the supported history method.
 
-var response = await client.Billing.GetBillingUsageAsync(request);
-foreach (var entry in response.Data)
+```csharp
+var balance = await client.Billing.GetBillingBalanceAsync();
+Console.WriteLine($"Can consume: {balance.CanConsume}; USD: {balance.Balances.Usd}");
+
+var history = await client.Billing.GetBillingUsageHistoryAsync(
+    new BillingUsageHistoryRequest
+    {
+        Currency = Currency.USD,
+        StartTimestamp = DateTime.UtcNow.AddDays(-7),
+        PageSize = 100
+    });
+
+foreach (var entry in history.Data)
 {
-    Console.WriteLine($"{entry.Timestamp}: {entry.Sku} - ${entry.Amount}");
+    Console.WriteLine($"{entry.Timestamp}: {entry.Sku} - {entry.Amount} {entry.Currency}");
+}
+
+if (history.NextCursor is { } cursor)
+{
+    var nextPage = await client.Billing.GetBillingUsageHistoryAsync(
+        new BillingUsageHistoryRequest { Cursor = cursor });
+    Console.WriteLine($"Next page: {nextPage.Data.Count} entries");
+}
+
+// Beta: aggregated by date, model, and API key.
+var analytics = await client.Billing.GetBillingUsageAnalyticsAsync(
+    new BillingUsageAnalyticsRequest { Lookback = "30d" });
+foreach (var day in analytics.ByDate)
+{
+    Console.WriteLine($"{day.Date}: ${day.Usd} / {day.Diem} DIEM");
 }
 ```
+
+Usage history is exposed as typed JSON. A cursor is a continuation token and
+cannot be combined with first-page filters. CSV history is not supported by the
+SDK in this release.
 
 ### Error Handling
 
@@ -539,20 +627,35 @@ catch (VeniceAIException ex)
 
 ## Available Models
 
-The SDK provides strongly-typed enums for all Venice AI models:
+The 2.6 model refresh adds 142 live IDs to the SDK's typed catalog: 42 text, 17
+image, 56 video, 20 inpaint, 5 music/audio, and 2 decision IDs. Existing enum
+members remain in place; 37 members confirmed absent from the live catalog now
+have `[Obsolete]` markers, and all previously existing ordinal values are
+preserved.
 
-| Category | Examples | Enum |
-|----------|----------|------|
-| **Text** | `llama-3.3-70b`, `claude-opus-5`, `openai-gpt-56-sol`, `gemini-3-7-flash` | `TextModel` |
-| **Image** | `venice-sd35`, `flux-2-pro`, `qwen-image-3`, `nano-banana-pro` | `ImageModel` |
-| **Video** | `wan-3-0-text-to-video`, `seedance-2-5-text-to-video-basic`, `kling-v3-turbo-pro-text-to-video` | `VideoModel` |
-| **Music/Audio** | `elevenlabs-music`, `minimax-music-v26`, `lyria-3-pro` | `MusicModel` |
-| **Speech-to-Text** | `openai/whisper-large-v3`, `nvidia/parakeet-tdt-0.6b-v3` | `AsrModel` |
-| **Text-to-Speech** | `tts-kokoro`, `tts-elevenlabs-turbo-v2-5` | `TextToSpeechModel` |
-| **Embedding** | `text-embedding-bge-m3`, `text-embedding-3-large` | `EmbeddingModel` |
-| **Image Edit** | `firered-image-edit`, `gpt-image-2-edit` | `InpaintModel` |
+| Category | New examples | Enum |
+|----------|--------------|------|
+| **Text** | `gemini-4-carbon`, `qwen-4-max`, `hy4` | `TextModel` |
+| **Image** | `nano-banana-3`, `seedream-v5-5`, `krea-3` | `ImageModel` |
+| **Video** | `minimax-h3-chili-reference-to-video`, `kling-v4-text-to-video`, `pixverse-v7-reference-to-video` | `VideoModel` |
+| **Music/Audio** | `elevenlabs-music-v2`, `elevenlabs-music-v2-5`, `elevenlabs-voice-changer` | `MusicModel` |
+| **Image Edit** | `nano-banana-3-edit`, `krea-3-edit`, `mai-image-2-7-edit` | `InpaintModel` |
+| **Decision** | `jev-latest`, `clef-api` | `DecisionModel` |
+| **Other typed categories** | Embedding, TTS, ASR, and upscale models | Existing enums |
 
-Use `client.Models.GetModelsAsync()` for the full, up-to-date list of available models.
+Use `client.Models.GetModelsAsync()` for the server's current list, or pass a
+`ModelType` filter. Decision models are available through
+`ModelType.Decision`; `DecisionModel` values can be parsed/formatted with the same
+helpers as the other model enums.
+
+### Snapshot provenance and scope
+
+The checked-in OpenAPI snapshot is `20261216.001322`, and `models-all.json` is the
+public `type=all` response with 463 models across ten catalog types. The text
+(141), image (54), and video (182) files are derived filters of that one response
+with the original list envelope preserved; they are not three separate HTTP
+captures. IDs present only in OpenAPI, but not in the live catalog, were not
+newly typed. This targeted refresh is not a claim of complete API parity.
 
 ## Running the Quickstart Sample
 

@@ -41,7 +41,13 @@ public enum ModelType
     Inpaint,
 
     [Description("music")]
-    Music
+    Music,
+
+    /// <summary>
+    /// Decision model filter.
+    /// </summary>
+    [Description("decision")]
+    Decision
 }
 
 /// <summary>
@@ -84,6 +90,7 @@ public enum TextModel
     /// <summary>
     /// Qwen3 235B A22B Thinking 2507 - Large reasoning model with extended thinking capabilities
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("qwen3-235b-a22b-thinking-2507")]
     Qwen3_235B_Thinking,
 
@@ -121,6 +128,7 @@ public enum TextModel
     /// <summary>
     /// Hermes 3 Llama 3.1 405B - Large NousResearch model
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("hermes-3-llama-3.1-405b")]
     Hermes3Llama405B,
 
@@ -220,6 +228,7 @@ public enum TextModel
     /// Kimi K2.5 - Moonshot AI's most advanced open reasoning model with trillion-parameter MoE architecture
     /// Model ID: kimi-k2-5
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("kimi-k2-5")]
     KimiK25,
 
@@ -234,6 +243,7 @@ public enum TextModel
     /// GLM 4.7 Flash - Fast inference variant of GLM 4.7, optimized for speed while maintaining strong reasoning
     /// Model ID: zai-org-glm-4.7-flash
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("zai-org-glm-4.7-flash")]
     Glm47Flash,
 
@@ -249,6 +259,7 @@ public enum TextModel
     /// GLM 5 - Next-generation model from Zhiyuan AI with enhanced reasoning and instruction following
     /// Model ID: zai-org-glm-5
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("zai-org-glm-5")]
     Glm5,
 
@@ -271,6 +282,7 @@ public enum TextModel
     /// Claude Sonnet 4.5 - Anthropic's balanced model offering strong performance on coding, reasoning, and general tasks.
     /// Model ID: claude-sonnet-4-5
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("claude-sonnet-4-5")]
     ClaudeSonnet4_5,
 
@@ -353,6 +365,7 @@ public enum TextModel
     /// MiniMax M2.5 - State-of-the-art model optimized for coding with enhanced reasoning capabilities
     /// Model ID: minimax-m25
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("minimax-m25")]
     MinimaxM25,
 
@@ -360,6 +373,7 @@ public enum TextModel
     /// MiniMax M2.7 - Next-generation model with advanced agentic capabilities through multi-agent collaboration.
     /// Model ID: minimax-m27
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("minimax-m27")]
     MinimaxM27,
 
@@ -413,6 +427,7 @@ public enum TextModel
     /// Mercury 2 - Diffusion-based reasoning LLM from Inception delivering over 1,000 tokens per second.
     /// Model ID: mercury-2
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("mercury-2")]
     Mercury2,
 
@@ -437,6 +452,7 @@ public enum TextModel
     /// NVIDIA Nemotron 3 Nano 30B - Compact and efficient model from NVIDIA with fast inference.
     /// Model ID: nvidia-nemotron-3-nano-30b-a3b
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("nvidia-nemotron-3-nano-30b-a3b")]
     NvidiaNemotron3Nano30B,
 
@@ -453,6 +469,7 @@ public enum TextModel
     /// Supports 201 languages, thinking/reasoning mode, and function calling.
     /// Model ID: qwen3-5-9b
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("qwen3-5-9b")]
     Qwen35_9B,
 
@@ -579,6 +596,7 @@ public enum TextModel
     /// GPT OSS 120B (E2EE TEE) - OpenAI's open-weight 117B-parameter MoE model running in a Trusted Execution Environment.
     /// Model ID: e2ee-gpt-oss-120b-p
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("e2ee-gpt-oss-120b-p")]
     E2EEGptOss120B,
 
@@ -645,6 +663,7 @@ public enum TextModel
     /// Gemma 4 Uncensored - Uncensored variant of Google's Gemma 4 model.
     /// Model ID: gemma-4-uncensored
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("gemma-4-uncensored")]
     Gemma4Uncensored,
 
@@ -673,6 +692,7 @@ public enum TextModel
     /// Grok Build 0.1 - xAI's experimental build model.
     /// Model ID: grok-build-0-1
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("grok-build-0-1")]
     GrokBuild0_1,
 
@@ -709,6 +729,7 @@ public enum TextModel
     /// Claude Opus 4.8 Fast - Speed-optimized variant of Claude Opus 4.8 with lower latency.
     /// Model ID: claude-opus-4-8-fast
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("claude-opus-4-8-fast")]
     ClaudeOpus4_8Fast,
 
@@ -810,6 +831,7 @@ public enum TextModel
     /// image input with 256K context.
     /// Model ID: kimi-k2-7-code
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("kimi-k2-7-code")]
     KimiK27Code,
 
@@ -846,6 +868,7 @@ public enum TextModel
     /// 15B active parameters and up to 1M token context.
     /// Model ID: xiaomi-mimo-v2-5
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("xiaomi-mimo-v2-5")]
     XiaomiMimoV25,
 
@@ -909,6 +932,7 @@ public enum TextModel
     /// DeepSeek V4 Flash running in a Trusted Execution Environment (TEE). Hardware attestation evidence is available for independent verification of enclave identity and configuration.
     /// Model ID: e2ee-deepseek-v4-flash
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("e2ee-deepseek-v4-flash")]
     E2EEDeepSeekV4Flash,
 
@@ -916,6 +940,7 @@ public enum TextModel
     /// GLM 5.2 running in a Trusted Execution Environment (TEE). Z.AI's flagship model for long-horizon tasks with enhanced reasoning and project-level engineering context, with hardware attestation evidence available for independent verification.
     /// Model ID: e2ee-glm-5-2-p
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("e2ee-glm-5-2-p")]
     E2EEGlm52,
 
@@ -967,6 +992,7 @@ public enum TextModel
     /// Inkling is a general-purpose multimodal model from Thinking Machines Lab that accepts text, image, and audio inputs and generates text. It is a 66-layer sparse MoE (975B total / 41B active) with hybrid local/global attention, 512K context, and variable thinking effort — suited for chat, coding, tool use, and agentic workflows. Video input is not supported on Venice.
     /// Model ID: inkling
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("inkling")]
     Inkling,
 
@@ -1137,6 +1163,7 @@ public enum TextModel
     /// Kimi K2.6 (E2EE TEE) - MoonshotAI's multimodal model with 262K context running in a Trusted Execution Environment.
     /// Model ID: e2ee-kimi-k2-6
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("e2ee-kimi-k2-6")]
     E2EEKimiK2_6,
 
@@ -1144,6 +1171,7 @@ public enum TextModel
     /// Kimi K3 (E2EE TEE) - MoonshotAI's 2.8T parameter open-weight multimodal reasoning model running in a Trusted Execution Environment.
     /// Model ID: e2ee-kimi-k3-p
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("e2ee-kimi-k3-p")]
     E2EEKimiK3,
 
@@ -1172,6 +1200,7 @@ public enum TextModel
     /// Mercury 2.5 - Inception's diffusion-based reasoning model with fast parallel token generation and tool calling.
     /// Model ID: mercury-2-5
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("mercury-2-5")]
     Mercury2_5,
 
@@ -1251,7 +1280,302 @@ public enum TextModel
 
     [Obsolete("This model is no longer available in the Venice AI API. Use DeepSeekV32 instead.")]
     [Description("deepseek-r1-671b")]
-    DeepSeekR1_671B
+    DeepSeekR1_671B,
+
+    /// <summary>
+    /// Gemini 4 Carbon model.
+    /// Model ID: gemini-4-carbon
+    /// </summary>
+    [Description("gemini-4-carbon")]
+    Gemini4Carbon,
+
+    /// <summary>
+    /// Gemini 4 Argon model.
+    /// Model ID: gemini-4-argon
+    /// </summary>
+    [Description("gemini-4-argon")]
+    Gemini4Argon,
+
+    /// <summary>
+    /// Gemini 4 Neon model.
+    /// Model ID: gemini-4-neon
+    /// </summary>
+    [Description("gemini-4-neon")]
+    Gemini4Neon,
+
+    /// <summary>
+    /// Gemini 4 Hydrogen model.
+    /// Model ID: gemini-4-hydrogen
+    /// </summary>
+    [Description("gemini-4-hydrogen")]
+    Gemini4Hydrogen,
+
+    /// <summary>
+    /// Qwen 4 Max model.
+    /// Model ID: qwen-4-max
+    /// </summary>
+    [Description("qwen-4-max")]
+    Qwen4Max,
+
+    /// <summary>
+    /// Qwen 4 35B A3B model.
+    /// Model ID: qwen-4-35b-a3b
+    /// </summary>
+    [Description("qwen-4-35b-a3b")]
+    Qwen4_35B_A3B,
+
+    /// <summary>
+    /// Claude Fable 5.2 model.
+    /// Model ID: claude-fable-5-2
+    /// </summary>
+    [Description("claude-fable-5-2")]
+    ClaudeFable5_2,
+
+    /// <summary>
+    /// Claude Opus 5.5 Fast model.
+    /// Model ID: claude-opus-5-5-fast
+    /// </summary>
+    [Description("claude-opus-5-5-fast")]
+    ClaudeOpus5_5Fast,
+
+    /// <summary>
+    /// Claude Sonnet 5.5 model.
+    /// Model ID: claude-sonnet-5-5
+    /// </summary>
+    [Description("claude-sonnet-5-5")]
+    ClaudeSonnet5_5,
+
+    /// <summary>
+    /// Claude Haiku 5.5 model.
+    /// Model ID: claude-haiku-5-5
+    /// </summary>
+    [Description("claude-haiku-5-5")]
+    ClaudeHaiku5_5,
+
+    /// <summary>
+    /// Obliteratus Kimi K3.1 Pro model.
+    /// Model ID: obliteratus-kimi-k3-1-pro
+    /// </summary>
+    [Description("obliteratus-kimi-k3-1-pro")]
+    ObliteratusKimiK3_1Pro,
+
+    /// <summary>
+    /// Kimi K3.1 Pro model.
+    /// Model ID: kimi-k3-1-pro
+    /// </summary>
+    [Description("kimi-k3-1-pro")]
+    KimiK3_1Pro,
+
+    /// <summary>
+    /// Kimi K3.1 Pro Highspeed model.
+    /// Model ID: kimi-k3-1-pro-highspeed
+    /// </summary>
+    [Description("kimi-k3-1-pro-highspeed")]
+    KimiK3_1ProHighspeed,
+
+    /// <summary>
+    /// Inkling 2 Mini model.
+    /// Model ID: inkling-2-mini
+    /// </summary>
+    [Description("inkling-2-mini")]
+    Inkling2Mini,
+
+    /// <summary>
+    /// MiMo-V2.6-Flash model.
+    /// Model ID: xiaomi-mimo-v2-6-flash
+    /// </summary>
+    [Description("xiaomi-mimo-v2-6-flash")]
+    XiaomiMimoV26Flash,
+
+    /// <summary>
+    /// DeepSeek v4.1 Flash (1017) model.
+    /// Model ID: deepseek-v4-1-flash-1017
+    /// </summary>
+    [Description("deepseek-v4-1-flash-1017")]
+    DeepSeekV4_1Flash1017,
+
+    /// <summary>
+    /// DeepSeek V4.1 Flash (1214) model.
+    /// Model ID: deepseek-v4-1-flash-1214
+    /// </summary>
+    [Description("deepseek-v4-1-flash-1214")]
+    DeepSeekV4_1Flash1214,
+
+    /// <summary>
+    /// DeepSeek V4.1 Flash Uncensored model.
+    /// Model ID: deepseek-v4-1-flash-uncensored
+    /// </summary>
+    [Description("deepseek-v4-1-flash-uncensored")]
+    DeepSeekV4_1FlashUncensored,
+
+    /// <summary>
+    /// DeepSeek V4.1 Flash 1017 Uncensored model.
+    /// Model ID: deepseek-v4-1-flash-1017-uncensored
+    /// </summary>
+    [Description("deepseek-v4-1-flash-1017-uncensored")]
+    DeepSeekV4_1Flash1017Uncensored,
+
+    /// <summary>
+    /// GLM 5.3 Flash Uncensored model.
+    /// Model ID: glm-5-3-flash-uncensored
+    /// </summary>
+    [Description("glm-5-3-flash-uncensored")]
+    Glm53FlashUncensored,
+
+    /// <summary>
+    /// DeepSeek V4.1 Flash 1017 Ultrafast model.
+    /// Model ID: deepseek-v4-1-flash-1017-ultrafast
+    /// </summary>
+    [Description("deepseek-v4-1-flash-1017-ultrafast")]
+    DeepSeekV4_1Flash1017Ultrafast,
+
+    /// <summary>
+    /// Abliterated Large V2 model.
+    /// Model ID: abliteration-abliterated-model-large-v2
+    /// </summary>
+    [Description("abliteration-abliterated-model-large-v2")]
+    AbliteratedLargeV2,
+
+    /// <summary>
+    /// Abliterated Large Flash model.
+    /// Model ID: abliteration-abliterated-model-large-flash
+    /// </summary>
+    [Description("abliteration-abliterated-model-large-flash")]
+    AbliteratedLargeFlash,
+
+    /// <summary>
+    /// Muse Wonder model.
+    /// Model ID: muse-wonder
+    /// </summary>
+    [Description("muse-wonder")]
+    MuseWonder,
+
+    /// <summary>
+    /// Muse Spark Open model.
+    /// Model ID: muse-spark-open
+    /// </summary>
+    [Description("muse-spark-open")]
+    MuseSparkOpen,
+
+    /// <summary>
+    /// GPT-6.1 Sol model.
+    /// Model ID: openai-gpt-61-sol
+    /// </summary>
+    [Description("openai-gpt-61-sol")]
+    OpenAIGpt61Sol,
+
+    /// <summary>
+    /// GPT-6.1 Sol Ultrafast model.
+    /// Model ID: openai-gpt-61-sol-ultrafast
+    /// </summary>
+    [Description("openai-gpt-61-sol-ultrafast")]
+    OpenAIGpt61SolUltrafast,
+
+    /// <summary>
+    /// GPT-6.1 Terra model.
+    /// Model ID: openai-gpt-61-terra
+    /// </summary>
+    [Description("openai-gpt-61-terra")]
+    OpenAIGpt61Terra,
+
+    /// <summary>
+    /// GPT-6.2 Astra model.
+    /// Model ID: openai-gpt-62-astra
+    /// </summary>
+    [Description("openai-gpt-62-astra")]
+    OpenAIGpt62Astra,
+
+    /// <summary>
+    /// GPT-6.2 Astra Pro model.
+    /// Model ID: openai-gpt-62-astra-pro
+    /// </summary>
+    [Description("openai-gpt-62-astra-pro")]
+    OpenAIGpt62AstraPro,
+
+    /// <summary>
+    /// GPT-6.3 Astra model.
+    /// Model ID: openai-gpt-63-astra
+    /// </summary>
+    [Description("openai-gpt-63-astra")]
+    OpenAIGpt63Astra,
+
+    /// <summary>
+    /// GPT-6.2 Sol model.
+    /// Model ID: openai-gpt-62-sol
+    /// </summary>
+    [Description("openai-gpt-62-sol")]
+    OpenAIGpt62Sol,
+
+    /// <summary>
+    /// GPT-6.2 Sol Pro model.
+    /// Model ID: openai-gpt-62-sol-pro
+    /// </summary>
+    [Description("openai-gpt-62-sol-pro")]
+    OpenAIGpt62SolPro,
+
+    /// <summary>
+    /// MiniMax M3.1 Flash model.
+    /// Model ID: minimax-m3-1-flash
+    /// </summary>
+    [Description("minimax-m3-1-flash")]
+    MinimaxM3_1Flash,
+
+    /// <summary>
+    /// MiniMax M4 model.
+    /// Model ID: minimax-m4
+    /// </summary>
+    [Description("minimax-m4")]
+    MinimaxM4,
+
+    /// <summary>
+    /// Amazon Ergo 1.0 model.
+    /// Model ID: amazon-ergo-1-0
+    /// </summary>
+    [Description("amazon-ergo-1-0")]
+    AmazonErgo1_0,
+
+    /// <summary>
+    /// NVIDIA Nemotron 3.5 Lightning 30B model.
+    /// Model ID: nvidia-nemotron-3-5-lightning-30b-a3b
+    /// </summary>
+    [Description("nvidia-nemotron-3-5-lightning-30b-a3b")]
+    NvidiaNemotron3_5Lightning30B_A3B,
+
+    /// <summary>
+    /// NVIDIA Nemotron 3.5 Super VL 120B model.
+    /// Model ID: nvidia-nemotron-3-5-super-vl-120b-a12b
+    /// </summary>
+    [Description("nvidia-nemotron-3-5-super-vl-120b-a12b")]
+    NvidiaNemotron3_5SuperVL120B_A12B,
+
+    /// <summary>
+    /// Kimi K3.1 Pro model.
+    /// Model ID: e2ee-kimi-k3-1-pro-p
+    /// </summary>
+    [Description("e2ee-kimi-k3-1-pro-p")]
+    E2EEKimiK3_1Pro,
+
+    /// <summary>
+    /// DeepSeek V4.1 Flash 1017 model.
+    /// Model ID: e2ee-deepseek-v4-1-flash-1017
+    /// </summary>
+    [Description("e2ee-deepseek-v4-1-flash-1017")]
+    E2EEDeepSeekV4_1Flash1017,
+
+    /// <summary>
+    /// DeepSeek V4.1 Flash 1017 Abliterated model.
+    /// Model ID: e2ee-deepseek-v4-1-flash-1017-abliterated
+    /// </summary>
+    [Description("e2ee-deepseek-v4-1-flash-1017-abliterated")]
+    E2EEDeepSeekV4_1Flash1017Abliterated,
+
+    /// <summary>
+    /// Hy4 model.
+    /// Model ID: hy4
+    /// </summary>
+    [Description("hy4")]
+    Hy4,
+
 }
 
 /// <summary>
@@ -1327,6 +1651,7 @@ public enum ImageModel
     /// GPT Image 1.5 - OpenAI's image generation model with 32K prompt limit
     /// Model ID: gpt-image-1-5
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("gpt-image-1-5")]
     GptImage15,
 
@@ -1349,6 +1674,7 @@ public enum ImageModel
     /// Bria Background Remover - Tool for removing backgrounds from images.
     /// Model ID: bria-bg-remover
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("bria-bg-remover")]
     BriaBgRemover,
 
@@ -1356,6 +1682,7 @@ public enum ImageModel
     /// ImagineArt 1.5 Pro - Advanced image generation model with 10K prompt limit
     /// Model ID: imagineart-1.5-pro
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("imagineart-1.5-pro")]
     ImagineArt15Pro,
 
@@ -1456,6 +1783,7 @@ public enum ImageModel
     /// Grok Imagine Image Quality - xAI high-quality image generation model.
     /// Model ID: grok-imagine-image-quality
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("grok-imagine-image-quality")]
     GrokImagineImageQuality,
 
@@ -1579,7 +1907,127 @@ public enum ImageModel
 
     [Obsolete("This model is no longer available in the Venice AI API. Use VeniceSD35 instead.")]
     [Description("stable-diffusion-3.5")]
-    StableDiffusion35
+    StableDiffusion35,
+
+    /// <summary>
+    /// Seedream V5.5 model.
+    /// Model ID: seedream-v5-5
+    /// </summary>
+    [Description("seedream-v5-5")]
+    SeedreamV5_5,
+
+    /// <summary>
+    /// Krea 3 model.
+    /// Model ID: krea-3
+    /// </summary>
+    [Description("krea-3")]
+    Krea3,
+
+    /// <summary>
+    /// Flux 3 model.
+    /// Model ID: flux-3-image
+    /// </summary>
+    [Description("flux-3-image")]
+    Flux3Image,
+
+    /// <summary>
+    /// Flux 3.1 model.
+    /// Model ID: flux-3-1-image
+    /// </summary>
+    [Description("flux-3-1-image")]
+    Flux3_1Image,
+
+    /// <summary>
+    /// Flux 3.1 Fast model.
+    /// Model ID: flux-3-1-image-fast
+    /// </summary>
+    [Description("flux-3-1-image-fast")]
+    Flux3_1ImageFast,
+
+    /// <summary>
+    /// GPT Image 2.6 Sunburst model.
+    /// Model ID: gpt-image-2-6-sunburst
+    /// </summary>
+    [Description("gpt-image-2-6-sunburst")]
+    GptImage26Sunburst,
+
+    /// <summary>
+    /// GPT Image 2.6 Flare model.
+    /// Model ID: gpt-image-2-6-flare
+    /// </summary>
+    [Description("gpt-image-2-6-flare")]
+    GptImage26Flare,
+
+    /// <summary>
+    /// Ideogram V4.5 model.
+    /// Model ID: ideogram-v4-5
+    /// </summary>
+    [Description("ideogram-v4-5")]
+    IdeogramV4_5,
+
+    /// <summary>
+    /// Ideogram V4.6 model.
+    /// Model ID: ideogram-v4-6
+    /// </summary>
+    [Description("ideogram-v4-6")]
+    IdeogramV4_6,
+
+    /// <summary>
+    /// MiniMax H3 Image model.
+    /// Model ID: minimax-h3-image
+    /// </summary>
+    [Description("minimax-h3-image")]
+    MinimaxH3Image,
+
+    /// <summary>
+    /// Nano Banana 2.1 model.
+    /// Model ID: nano-banana-2-1
+    /// </summary>
+    [Description("nano-banana-2-1")]
+    NanoBanana2_1,
+
+    /// <summary>
+    /// Nano Banana 3 model.
+    /// Model ID: nano-banana-3
+    /// </summary>
+    [Description("nano-banana-3")]
+    NanoBanana3,
+
+    /// <summary>
+    /// Qwen Image 2.1 Turbo model.
+    /// Model ID: qwen-image-2-1-turbo
+    /// </summary>
+    [Description("qwen-image-2-1-turbo")]
+    QwenImage2_1Turbo,
+
+    /// <summary>
+    /// Qwen Image 2.1 Pro model.
+    /// Model ID: qwen-image-2-1-pro
+    /// </summary>
+    [Description("qwen-image-2-1-pro")]
+    QwenImage2_1Pro,
+
+    /// <summary>
+    /// Kling Image 4.0 model.
+    /// Model ID: kling-v4-text-to-image
+    /// </summary>
+    [Description("kling-v4-text-to-image")]
+    KlingV4TextToImage,
+
+    /// <summary>
+    /// MAI Image 2.7 model.
+    /// Model ID: mai-image-2-7
+    /// </summary>
+    [Description("mai-image-2-7")]
+    MAIImage2_7,
+
+    /// <summary>
+    /// MAI Image 2.7 Flash model.
+    /// Model ID: mai-image-2-7-flash
+    /// </summary>
+    [Description("mai-image-2-7-flash")]
+    MAIImage2_7Flash,
+
 }
 
 /// <summary>
@@ -1602,12 +2050,14 @@ public enum VideoModel
     /// <summary>
     /// Wan 2.2 A14B - Text to Video generation
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("wan-2.2-a14b-text-to-video")]
     Wan22A14BTextToVideo,
 
     /// <summary>
     /// Wan 2.1 Pro - Image to Video generation
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("wan-2.1-pro-image-to-video")]
     Wan21ProImageToVideo,
 
@@ -1763,24 +2213,28 @@ public enum VideoModel
     /// <summary>
     /// Veo 3 Fast - Text to Video generation with audio
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("veo3-fast-text-to-video")]
     Veo3FastTextToVideo,
 
     /// <summary>
     /// Veo 3 Fast - Image to Video generation with audio
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("veo3-fast-image-to-video")]
     Veo3FastImageToVideo,
 
     /// <summary>
     /// Veo 3 Full Quality - Text to Video generation with audio
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("veo3-full-text-to-video")]
     Veo3FullTextToVideo,
 
     /// <summary>
     /// Veo 3 Full Quality - Image to Video generation with audio
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("veo3-full-image-to-video")]
     Veo3FullImageToVideo,
 
@@ -2459,6 +2913,7 @@ public enum VideoModel
     /// Seedance 1.5 Pro video generation model.
     /// Model ID: seedance-1-5-pro-image-to-video-basic
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("seedance-1-5-pro-image-to-video-basic")]
     Seedance15ProImageToVideoBasic,
 
@@ -2466,6 +2921,7 @@ public enum VideoModel
     /// Seedance 1.5 Pro video generation model.
     /// Model ID: seedance-1-5-pro-text-to-video-basic
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("seedance-1-5-pro-text-to-video-basic")]
     Seedance15ProTextToVideoBasic,
 
@@ -2729,7 +3185,400 @@ public enum VideoModel
 
     [Obsolete("This model is no longer available in the Venice AI API. Use Wan27EnhancedTextToVideo (wan-2-7-enhanced-text-to-video) instead.")]
     [Description("wan-2-7-uncensored-text-to-video")]
-    Wan27UncensoredTextToVideo
+    Wan27UncensoredTextToVideo,
+
+    /// <summary>
+    /// Seedance 2.5 Edit model.
+    /// Model ID: seedance-2-5-edit-video-basic
+    /// </summary>
+    [Description("seedance-2-5-edit-video-basic")]
+    Seedance25EditVideoBasic,
+
+    /// <summary>
+    /// Seedance 2.5 Flash model.
+    /// Model ID: seedance-2-5-flash-text-to-video-basic
+    /// </summary>
+    [Description("seedance-2-5-flash-text-to-video-basic")]
+    Seedance25FlashTextToVideoBasic,
+
+    /// <summary>
+    /// Seedance 2.5 Flash model.
+    /// Model ID: seedance-2-5-flash-image-to-video-basic
+    /// </summary>
+    [Description("seedance-2-5-flash-image-to-video-basic")]
+    Seedance25FlashImageToVideoBasic,
+
+    /// <summary>
+    /// Seedance 2.5 Flash R2V model.
+    /// Model ID: seedance-2-5-flash-reference-to-video-basic
+    /// </summary>
+    [Description("seedance-2-5-flash-reference-to-video-basic")]
+    Seedance25FlashReferenceToVideoBasic,
+
+    /// <summary>
+    /// Seedance 2.5 Flash Edit model.
+    /// Model ID: seedance-2-5-flash-edit-video-basic
+    /// </summary>
+    [Description("seedance-2-5-flash-edit-video-basic")]
+    Seedance25FlashEditVideoBasic,
+
+    /// <summary>
+    /// HappyWan model.
+    /// Model ID: happywan-text-to-video
+    /// </summary>
+    [Description("happywan-text-to-video")]
+    HappyWanTextToVideo,
+
+    /// <summary>
+    /// HappyWan model.
+    /// Model ID: happywan-image-to-video
+    /// </summary>
+    [Description("happywan-image-to-video")]
+    HappyWanImageToVideo,
+
+    /// <summary>
+    /// HappyWan Reference model.
+    /// Model ID: happywan-reference-to-video
+    /// </summary>
+    [Description("happywan-reference-to-video")]
+    HappyWanReferenceToVideo,
+
+    /// <summary>
+    /// HappyWan Edit model.
+    /// Model ID: happywan-video-to-video
+    /// </summary>
+    [Description("happywan-video-to-video")]
+    HappyWanVideoToVideo,
+
+    /// <summary>
+    /// HappyWan Extend model.
+    /// Model ID: happywan-extend-video
+    /// </summary>
+    [Description("happywan-extend-video")]
+    HappyWanExtendVideo,
+
+    /// <summary>
+    /// HappyWan Prime model.
+    /// Model ID: happywan-prime-text-to-video
+    /// </summary>
+    [Description("happywan-prime-text-to-video")]
+    HappyWanPrimeTextToVideo,
+
+    /// <summary>
+    /// HappyWan Prime model.
+    /// Model ID: happywan-prime-image-to-video
+    /// </summary>
+    [Description("happywan-prime-image-to-video")]
+    HappyWanPrimeImageToVideo,
+
+    /// <summary>
+    /// HappyWan Prime Reference model.
+    /// Model ID: happywan-prime-reference-to-video
+    /// </summary>
+    [Description("happywan-prime-reference-to-video")]
+    HappyWanPrimeReferenceToVideo,
+
+    /// <summary>
+    /// HappyWan Prime Edit model.
+    /// Model ID: happywan-prime-video-to-video
+    /// </summary>
+    [Description("happywan-prime-video-to-video")]
+    HappyWanPrimeVideoToVideo,
+
+    /// <summary>
+    /// HappyWan Prime Extend model.
+    /// Model ID: happywan-prime-extend-video
+    /// </summary>
+    [Description("happywan-prime-extend-video")]
+    HappyWanPrimeExtendVideo,
+
+    /// <summary>
+    /// Grok Imagine 1.5 Lite model.
+    /// Model ID: grok-imagine-1-5-lite-text-to-video
+    /// </summary>
+    [Description("grok-imagine-1-5-lite-text-to-video")]
+    GrokImagine15LiteTextToVideo,
+
+    /// <summary>
+    /// Grok Imagine 1.5 Lite model.
+    /// Model ID: grok-imagine-1-5-lite-image-to-video
+    /// </summary>
+    [Description("grok-imagine-1-5-lite-image-to-video")]
+    GrokImagine15LiteImageToVideo,
+
+    /// <summary>
+    /// MiniMax H3 Max Recast model.
+    /// Model ID: minimax-h3-max-recast
+    /// </summary>
+    [Description("minimax-h3-max-recast")]
+    MinimaxH3MaxRecast,
+
+    /// <summary>
+    /// Kling 4.0 model.
+    /// Model ID: kling-v4-text-to-video
+    /// </summary>
+    [Description("kling-v4-text-to-video")]
+    KlingV4TextToVideo,
+
+    /// <summary>
+    /// Kling 4.0 model.
+    /// Model ID: kling-v4-image-to-video
+    /// </summary>
+    [Description("kling-v4-image-to-video")]
+    KlingV4ImageToVideo,
+
+    /// <summary>
+    /// Kling 4.0 R2V model.
+    /// Model ID: kling-v4-reference-to-video
+    /// </summary>
+    [Description("kling-v4-reference-to-video")]
+    KlingV4ReferenceToVideo,
+
+    /// <summary>
+    /// Kling 4.0 Edit model.
+    /// Model ID: kling-v4-video-to-video
+    /// </summary>
+    [Description("kling-v4-video-to-video")]
+    KlingV4VideoToVideo,
+
+    /// <summary>
+    /// Kling 4.0 Flash model.
+    /// Model ID: kling-v4-flash-text-to-video
+    /// </summary>
+    [Description("kling-v4-flash-text-to-video")]
+    KlingV4FlashTextToVideo,
+
+    /// <summary>
+    /// Kling 4.0 Flash model.
+    /// Model ID: kling-v4-flash-image-to-video
+    /// </summary>
+    [Description("kling-v4-flash-image-to-video")]
+    KlingV4FlashImageToVideo,
+
+    /// <summary>
+    /// Kling 4.0 Flash R2V model.
+    /// Model ID: kling-v4-flash-reference-to-video
+    /// </summary>
+    [Description("kling-v4-flash-reference-to-video")]
+    KlingV4FlashReferenceToVideo,
+
+    /// <summary>
+    /// Kling 4.0 Flash Edit model.
+    /// Model ID: kling-v4-flash-video-to-video
+    /// </summary>
+    [Description("kling-v4-flash-video-to-video")]
+    KlingV4FlashVideoToVideo,
+
+    /// <summary>
+    /// Kling 4.5 Preview model.
+    /// Model ID: kling-v4-5-preview-text-to-video
+    /// </summary>
+    [Description("kling-v4-5-preview-text-to-video")]
+    KlingV4_5PreviewTextToVideo,
+
+    /// <summary>
+    /// Kling 4.5 Preview model.
+    /// Model ID: kling-v4-5-preview-image-to-video
+    /// </summary>
+    [Description("kling-v4-5-preview-image-to-video")]
+    KlingV4_5PreviewImageToVideo,
+
+    /// <summary>
+    /// Flux 3 Extend model.
+    /// Model ID: flux-3-extend-video
+    /// </summary>
+    [Description("flux-3-extend-video")]
+    Flux3ExtendVideo,
+
+    /// <summary>
+    /// Flux 3 Max model.
+    /// Model ID: flux-3-max-text-to-video
+    /// </summary>
+    [Description("flux-3-max-text-to-video")]
+    Flux3MaxTextToVideo,
+
+    /// <summary>
+    /// Flux 3 Max model.
+    /// Model ID: flux-3-max-image-to-video
+    /// </summary>
+    [Description("flux-3-max-image-to-video")]
+    Flux3MaxImageToVideo,
+
+    /// <summary>
+    /// Flux 3.1 model.
+    /// Model ID: flux-3-1-text-to-video
+    /// </summary>
+    [Description("flux-3-1-text-to-video")]
+    Flux3_1TextToVideo,
+
+    /// <summary>
+    /// Flux 3.1 model.
+    /// Model ID: flux-3-1-image-to-video
+    /// </summary>
+    [Description("flux-3-1-image-to-video")]
+    Flux3_1ImageToVideo,
+
+    /// <summary>
+    /// Flux 3.1 model.
+    /// Model ID: flux-3-1-reference-to-video
+    /// </summary>
+    [Description("flux-3-1-reference-to-video")]
+    Flux3_1ReferenceToVideo,
+
+    /// <summary>
+    /// Flux 3.1 Fast model.
+    /// Model ID: flux-3-1-fast-text-to-video
+    /// </summary>
+    [Description("flux-3-1-fast-text-to-video")]
+    Flux3_1FastTextToVideo,
+
+    /// <summary>
+    /// Flux 3.1 Fast model.
+    /// Model ID: flux-3-1-fast-image-to-video
+    /// </summary>
+    [Description("flux-3-1-fast-image-to-video")]
+    Flux3_1FastImageToVideo,
+
+    /// <summary>
+    /// Flux 3.1 Fast model.
+    /// Model ID: flux-3-1-fast-reference-to-video
+    /// </summary>
+    [Description("flux-3-1-fast-reference-to-video")]
+    Flux3_1FastReferenceToVideo,
+
+    /// <summary>
+    /// PixVerse V7 model.
+    /// Model ID: pixverse-v7-text-to-video
+    /// </summary>
+    [Description("pixverse-v7-text-to-video")]
+    PixVerseV7TextToVideo,
+
+    /// <summary>
+    /// PixVerse V7 model.
+    /// Model ID: pixverse-v7-image-to-video
+    /// </summary>
+    [Description("pixverse-v7-image-to-video")]
+    PixVerseV7ImageToVideo,
+
+    /// <summary>
+    /// PixVerse V7 model.
+    /// Model ID: pixverse-v7-reference-to-video
+    /// </summary>
+    [Description("pixverse-v7-reference-to-video")]
+    PixVerseV7ReferenceToVideo,
+
+    /// <summary>
+    /// Topaz Video Precision model.
+    /// Model ID: topaz-video-precision
+    /// </summary>
+    [Description("topaz-video-precision")]
+    TopazVideoPrecision,
+
+    /// <summary>
+    /// Topaz Video Starlight model.
+    /// Model ID: topaz-video-starlight
+    /// </summary>
+    [Description("topaz-video-starlight")]
+    TopazVideoStarlight,
+
+    /// <summary>
+    /// Topaz Video Starlight Fast model.
+    /// Model ID: topaz-video-starlight-fast
+    /// </summary>
+    [Description("topaz-video-starlight-fast")]
+    TopazVideoStarlightFast,
+
+    /// <summary>
+    /// Topaz Video Astra model.
+    /// Model ID: topaz-video-astra
+    /// </summary>
+    [Description("topaz-video-astra")]
+    TopazVideoAstra,
+
+    /// <summary>
+    /// Topaz Video Hyperion model.
+    /// Model ID: topaz-video-hyperion
+    /// </summary>
+    [Description("topaz-video-hyperion")]
+    TopazVideoHyperion,
+
+    /// <summary>
+    /// Topaz Video Interpolate model.
+    /// Model ID: topaz-video-interpolate
+    /// </summary>
+    [Description("topaz-video-interpolate")]
+    TopazVideoInterpolate,
+
+    /// <summary>
+    /// Topaz Video Denoise model.
+    /// Model ID: topaz-video-denoise
+    /// </summary>
+    [Description("topaz-video-denoise")]
+    TopazVideoDenoise,
+
+    /// <summary>
+    /// Topaz Video Deblur model.
+    /// Model ID: topaz-video-deblur
+    /// </summary>
+    [Description("topaz-video-deblur")]
+    TopazVideoDeblur,
+
+    /// <summary>
+    /// Topaz Video Colorize model.
+    /// Model ID: topaz-video-colorize
+    /// </summary>
+    [Description("topaz-video-colorize")]
+    TopazVideoColorize,
+
+    /// <summary>
+    /// Depth Anything Video model.
+    /// Model ID: depth-anything-video
+    /// </summary>
+    [Description("depth-anything-video")]
+    DepthAnythingVideo,
+
+    /// <summary>
+    /// MiniMax H3 Hyper model.
+    /// Model ID: minimax-h3-hyper-text-to-video
+    /// </summary>
+    [Description("minimax-h3-hyper-text-to-video")]
+    MinimaxH3HyperTextToVideo,
+
+    /// <summary>
+    /// MiniMax H3 Hyper model.
+    /// Model ID: minimax-h3-hyper-image-to-video
+    /// </summary>
+    [Description("minimax-h3-hyper-image-to-video")]
+    MinimaxH3HyperImageToVideo,
+
+    /// <summary>
+    /// MiniMax H3 Hyper R2V model.
+    /// Model ID: minimax-h3-hyper-reference-to-video
+    /// </summary>
+    [Description("minimax-h3-hyper-reference-to-video")]
+    MinimaxH3HyperReferenceToVideo,
+
+    /// <summary>
+    /// MiniMax H3 Chili model.
+    /// Model ID: minimax-h3-chili-text-to-video
+    /// </summary>
+    [Description("minimax-h3-chili-text-to-video")]
+    MinimaxH3ChiliTextToVideo,
+
+    /// <summary>
+    /// MiniMax H3 Chili model.
+    /// Model ID: minimax-h3-chili-image-to-video
+    /// </summary>
+    [Description("minimax-h3-chili-image-to-video")]
+    MinimaxH3ChiliImageToVideo,
+
+    /// <summary>
+    /// MiniMax H3 Chili R2V model.
+    /// Model ID: minimax-h3-chili-reference-to-video
+    /// </summary>
+    [Description("minimax-h3-chili-reference-to-video")]
+    MinimaxH3ChiliReferenceToVideo,
+
 }
 
 /// <summary>
@@ -2927,6 +3776,7 @@ public enum InpaintModel
     /// Grok Imagine High Quality
     /// Model ID: grok-imagine-quality-edit
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("grok-imagine-quality-edit")]
     GrokImagineQualityEdit,
 
@@ -2976,6 +3826,7 @@ public enum InpaintModel
     /// GPT Image 1.5
     /// Model ID: gpt-image-1-5-edit
     /// </summary>
+    [Obsolete("This model is no longer available in the Venice AI API.")]
     [Description("gpt-image-1-5-edit")]
     GptImage15Edit,
 
@@ -3056,7 +3907,147 @@ public enum InpaintModel
     /// </summary>
     [Obsolete("This model is no longer available in the Venice AI API. Use FireredImageEdit (firered-image-edit) instead.")]
     [Description("edit-image")]
-    EditImage
+    EditImage,
+
+    /// <summary>
+    /// Seedream V5.5 model.
+    /// Model ID: seedream-v5-5-edit
+    /// </summary>
+    [Description("seedream-v5-5-edit")]
+    SeedreamV5_5Edit,
+
+    /// <summary>
+    /// Krea 3 model.
+    /// Model ID: krea-3-edit
+    /// </summary>
+    [Description("krea-3-edit")]
+    Krea3Edit,
+
+    /// <summary>
+    /// Flux 3 model.
+    /// Model ID: flux-3-image-edit
+    /// </summary>
+    [Description("flux-3-image-edit")]
+    Flux3ImageEdit,
+
+    /// <summary>
+    /// Flux 3.1 model.
+    /// Model ID: flux-3-1-image-edit
+    /// </summary>
+    [Description("flux-3-1-image-edit")]
+    Flux3_1ImageEdit,
+
+    /// <summary>
+    /// Flux 3.1 Fast model.
+    /// Model ID: flux-3-1-image-fast-edit
+    /// </summary>
+    [Description("flux-3-1-image-fast-edit")]
+    Flux3_1ImageFastEdit,
+
+    /// <summary>
+    /// GPT Image 2.5 Flare model.
+    /// Model ID: gpt-image-2-5-flare-edit
+    /// </summary>
+    [Description("gpt-image-2-5-flare-edit")]
+    GptImage25FlareEdit,
+
+    /// <summary>
+    /// GPT Image 2.5 Sunburst model.
+    /// Model ID: gpt-image-2-5-sunburst-edit
+    /// </summary>
+    [Description("gpt-image-2-5-sunburst-edit")]
+    GptImage25SunburstEdit,
+
+    /// <summary>
+    /// GPT Image 2.6 Sunburst Edit model.
+    /// Model ID: gpt-image-2-6-sunburst-edit
+    /// </summary>
+    [Description("gpt-image-2-6-sunburst-edit")]
+    GptImage26SunburstEdit,
+
+    /// <summary>
+    /// GPT Image 2.6 Flare Edit model.
+    /// Model ID: gpt-image-2-6-flare-edit
+    /// </summary>
+    [Description("gpt-image-2-6-flare-edit")]
+    GptImage26FlareEdit,
+
+    /// <summary>
+    /// Ideogram V4.5 model.
+    /// Model ID: ideogram-v4-5-edit
+    /// </summary>
+    [Description("ideogram-v4-5-edit")]
+    IdeogramV4_5Edit,
+
+    /// <summary>
+    /// Ideogram V4.6 model.
+    /// Model ID: ideogram-v4-6-edit
+    /// </summary>
+    [Description("ideogram-v4-6-edit")]
+    IdeogramV4_6Edit,
+
+    /// <summary>
+    /// Nano Banana 2.1 model.
+    /// Model ID: nano-banana-2-1-edit
+    /// </summary>
+    [Description("nano-banana-2-1-edit")]
+    NanoBanana2_1Edit,
+
+    /// <summary>
+    /// Nano Banana 3 model.
+    /// Model ID: nano-banana-3-edit
+    /// </summary>
+    [Description("nano-banana-3-edit")]
+    NanoBanana3Edit,
+
+    /// <summary>
+    /// MiniMax H3 Image model.
+    /// Model ID: minimax-h3-image-edit
+    /// </summary>
+    [Description("minimax-h3-image-edit")]
+    MinimaxH3ImageEdit,
+
+    /// <summary>
+    /// Muse Image model.
+    /// Model ID: muse-image-edit
+    /// </summary>
+    [Description("muse-image-edit")]
+    MuseImageEdit,
+
+    /// <summary>
+    /// Qwen Image 2.1 Turbo model.
+    /// Model ID: qwen-image-2-1-turbo-edit
+    /// </summary>
+    [Description("qwen-image-2-1-turbo-edit")]
+    QwenImage2_1TurboEdit,
+
+    /// <summary>
+    /// Qwen Image 2.1 Pro model.
+    /// Model ID: qwen-image-2-1-pro-edit
+    /// </summary>
+    [Description("qwen-image-2-1-pro-edit")]
+    QwenImage2_1ProEdit,
+
+    /// <summary>
+    /// Kling Image 4.0 model.
+    /// Model ID: kling-v4-image-edit
+    /// </summary>
+    [Description("kling-v4-image-edit")]
+    KlingV4ImageEdit,
+
+    /// <summary>
+    /// MAI Image 2.7 model.
+    /// Model ID: mai-image-2-7-edit
+    /// </summary>
+    [Description("mai-image-2-7-edit")]
+    MAIImage2_7Edit,
+
+    /// <summary>
+    /// MAI Image 2.7 Flash model.
+    /// Model ID: mai-image-2-7-flash-edit
+    /// </summary>
+    [Description("mai-image-2-7-flash-edit")]
+    MAIImage2_7FlashEdit,
 
 }
 
@@ -3162,7 +4153,42 @@ public enum MusicModel
     /// Model ID: seed-audio-1-0
     /// </summary>
     [Description("seed-audio-1-0")]
-    SeedAudio10
+    SeedAudio10,
+
+    /// <summary>
+    /// ElevenLabs Music v2 model.
+    /// Model ID: elevenlabs-music-v2
+    /// </summary>
+    [Description("elevenlabs-music-v2")]
+    ElevenlabsMusicV2,
+
+    /// <summary>
+    /// ElevenLabs Music v2.5 model.
+    /// Model ID: elevenlabs-music-v2-5
+    /// </summary>
+    [Description("elevenlabs-music-v2-5")]
+    ElevenlabsMusicV25,
+
+    /// <summary>
+    /// ElevenLabs TTS v4 model.
+    /// Model ID: elevenlabs-tts-v4
+    /// </summary>
+    [Description("elevenlabs-tts-v4")]
+    ElevenlabsTtsV4,
+
+    /// <summary>
+    /// ElevenLabs TTS v4 Turbo model.
+    /// Model ID: elevenlabs-tts-v4-turbo
+    /// </summary>
+    [Description("elevenlabs-tts-v4-turbo")]
+    ElevenlabsTtsV4Turbo,
+
+    /// <summary>
+    /// ElevenLabs Voice Changer model.
+    /// Model ID: elevenlabs-voice-changer
+    /// </summary>
+    [Description("elevenlabs-voice-changer")]
+    ElevenlabsVoiceChanger,
 
 }
 
@@ -3206,6 +4232,26 @@ public enum AsrModel
     [Description("stt-xai-v1")]
     SttXaiV1
 
+}
+
+/// <summary>
+/// Available decision models for structured judgments.
+/// </summary>
+public enum DecisionModel
+{
+    /// <summary>
+    /// Jev (System One) decision model from TypeSafe AI.
+    /// Model ID: jev-latest
+    /// </summary>
+    [Description("jev-latest")]
+    JevLatest,
+
+    /// <summary>
+    /// Clef (System One) decision model from Cloudflare.
+    /// Model ID: clef-api
+    /// </summary>
+    [Description("clef-api")]
+    ClefApi
 }
 
 /// <summary>

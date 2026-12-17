@@ -215,6 +215,14 @@ public class QueueAudioRequest
     /// </summary>
     [JsonPropertyName("speed")]
     public double? Speed { get; set; }
+
+    /// <summary>
+    /// Optional base64 audio data URLs, limited by the model's maximum reference count. Each clip
+    /// must contain audio only, last at most 30 seconds, and be at most 10 MB. All clips together
+    /// must be at most about 22 MB; HTTP(S) URLs are not supported.
+    /// </summary>
+    [JsonPropertyName("reference_audio_urls")]
+    public List<string>? ReferenceAudioUrls { get; set; }
 }
 
 /// <summary>

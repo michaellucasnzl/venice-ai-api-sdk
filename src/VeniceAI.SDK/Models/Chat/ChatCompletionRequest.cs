@@ -375,6 +375,13 @@ public class VeniceParameters
     public string? EnableWebSearch { get; set; }
 
     /// <summary>
+    /// Search provider for Venice web search. Supported values are "brave" and "exa".
+    /// When unset, Venice selects the provider, normally Exa with possible fallback to Brave.
+    /// </summary>
+    [JsonPropertyName("web_search_provider")]
+    public string? WebSearchProvider { get; set; }
+
+    /// <summary>
     /// Enable web scraping of URLs detected in the user message. Scraped content augments responses.
     /// Additional usage-based pricing applies.
     /// </summary>

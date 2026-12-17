@@ -1,10 +1,10 @@
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
-using VeniceAI.SDK.Services.Base;
-using VeniceAI.SDK.Services.Interfaces;
+using VeniceAI.SDK.Extensions;
 using VeniceAI.SDK.Models.Chat;
 using VeniceAI.SDK.Models.Common;
-using VeniceAI.SDK.Extensions;
+using VeniceAI.SDK.Services.Base;
+using VeniceAI.SDK.Services.Interfaces;
 
 namespace VeniceAI.SDK.Services;
 
@@ -94,6 +94,7 @@ public class ChatService : BaseHttpService, IChatService
                     include_venice_system_prompt = request.VeniceParameters.IncludeVeniceSystemPrompt,
                     strip_thinking_response = request.VeniceParameters.StripThinkingResponse,
                     enable_web_search = request.VeniceParameters.EnableWebSearch,
+                    web_search_provider = request.VeniceParameters.WebSearchProvider,
                     enable_web_citations = request.VeniceParameters.EnableWebCitations
                 } : null
             };

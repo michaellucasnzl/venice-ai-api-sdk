@@ -1,9 +1,10 @@
 using System.Text.Json;
+using VeniceAI.SDK.Extensions;
+using VeniceAI.SDK.Models.Audio;
 using VeniceAI.SDK.Models.Chat;
 using VeniceAI.SDK.Models.Common;
-using VeniceAI.SDK.Models.Images;
-using VeniceAI.SDK.Models.Audio;
 using VeniceAI.SDK.Models.Embeddings;
+using VeniceAI.SDK.Models.Images;
 using VeniceAI.SDK.Models.Responses;
 using VeniceAI.SDK.Models.Video;
 
@@ -204,5 +205,45 @@ public class ModelEnumSerializationTests
 
         // Assert
         Assert.Contains("\"model\":\"qwen-image-3\"", json);
+    }
+
+    [Fact]
+    public void ModelType_DecisionFilterUsesExactWireValue()
+    {
+        // Act
+        var filter = ModelType.Decision.ToModelString();
+
+        // Assert
+        Assert.Equal("decision", filter);
+    }
+
+    [Theory]
+    [InlineData(DecisionModel.JevLatest, "jev-latest")]
+    [InlineData(DecisionModel.ClefApi, "clef-api")]
+    public void DecisionModel_RoundTripsExactWireId(DecisionModel model, string wireId)
+    {
+        // Arrange
+        var options = new JsonSerializerOptions();
+        options.Converters.Add(new DecisionModelJsonConverter());
+
+        // Act
+        var json = JsonSerializer.Serialize(model, options);
+        var roundTripped = JsonSerializer.Deserialize<DecisionModel>(json, options);
+
+        // Assert
+        Assert.Equal($"\"{wireId}\"", json);
+        Assert.Equal(model, roundTripped);
+    }
+
+    [Fact]
+    public void DecisionModel_ExcludesOpenApiOnlyClefAlias()
+    {
+        // Act
+        var parsed = ModelEnumExtensions.TryParseDecisionModel("clef", out _);
+        var wireIds = Enum.GetValues<DecisionModel>().Select(model => model.ToModelString());
+
+        // Assert
+        Assert.False(parsed);
+        Assert.DoesNotContain("clef", wireIds);
     }
 }
