@@ -98,6 +98,10 @@ jobs:
     needs: build-and-test
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    environment: production
+    permissions:
+      contents: write
+      id-token: write
 
     steps:
     - name: Checkout code
@@ -115,14 +119,6 @@ jobs:
         echo "GITHUB_RUN_NUMBER=${{ github.run_number }}" >> $GITHUB_ENV
         echo "BUILD_NUMBER=${{ github.run_number }}" >> $GITHUB_ENV
         echo "Setting build number to: ${{ github.run_number }}"
-
-    - name: Check for required secrets
-      run: |
-        if [ -z "${{ secrets.NUGET_API_KEY }}" ]; then
-          echo "::error::NUGET_API_KEY secret is not set"
-          exit 1
-        fi
-        echo "✅ Required secrets are configured"
 
     - name: Harden Security
       run: |
@@ -253,34 +249,25 @@ jobs:
 
         echo "✅ Package validation completed"
 
+    - name: Log in to NuGet.org
+      if: steps.check-version.outputs.exists == 'false'
+      id: nuget-login
+      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
     - name: Publish to NuGet.org
       if: steps.check-version.outputs.exists == 'false'
+      env:
+        NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
       run: |
         echo "Publishing package to NuGet.org..."
-
-        # First try with --skip-duplicate to handle race conditions
-        if dotnet nuget push ./nupkg/*.nupkg \
-          --api-key ${{ secrets.NUGET_API_KEY }} \
+        dotnet nuget push ./nupkg/*.nupkg \
+          --api-key "$NUGET_API_KEY" \
           --source https://api.nuget.org/v3/index.json \
           --skip-duplicate \
-          --no-symbols; then
-          echo "✅ Successfully published to NuGet.org"
-        else
-          EXIT_CODE=$?
-          echo "::warning::NuGet push failed with exit code $EXIT_CODE"
-
-          # Check if it's a duplicate package error (409)
-          if [ $EXIT_CODE -eq 1 ]; then
-            echo "::warning::Package may already exist on NuGet.org (possibly published by another process)"
-            echo "This is not necessarily an error - the package might have been published successfully by a concurrent workflow"
-
-            # Update the exists flag for subsequent steps
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "::error::Failed to publish package to NuGet.org with unexpected error"
-            exit $EXIT_CODE
-          fi
-        fi
+          --no-symbols
+        echo "✅ Successfully published to NuGet.org"
 
     - name: Upload package artifacts
       if: steps.check-version.outputs.exists == 'false'
@@ -292,7 +279,7 @@ jobs:
 
     - name: Create GitHub Release
       if: steps.check-version.outputs.exists == 'false'
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
       with:
         tag_name: v${{ steps.get-version.outputs.version }}
         name: Venice AI .NET SDK v${{ steps.get-version.outputs.version }}
